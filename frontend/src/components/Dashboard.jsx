@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -19,18 +19,13 @@ import {
   Activity,
   DollarSign,
   Car,
-  Factory
+  Factory,
+  RefreshCw,
+  Loader2
 } from 'lucide-react';
 import { LineChart, BarChart, PieChart, RiskIndicatorChart } from './Charts';
-import { 
-  currentScenarios, 
-  projections, 
-  globalEconomicImpact, 
-  indiaImpact, 
-  automotiveImpact,
-  riskIndicators,
-  geopoliticalHotspots
-} from '../data/mockData';
+import { useGeopoliticalData } from '../hooks/useGeopoliticalData';
+import { toast } from '../hooks/use-toast';
 
 const Dashboard = () => {
   const [selectedTimeframe, setSelectedTimeframe] = useState('shortTerm');
