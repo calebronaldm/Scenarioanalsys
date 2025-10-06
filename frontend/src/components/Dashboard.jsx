@@ -24,11 +24,13 @@ import {
   Loader2,
   Users,
   Shield,
-  Eye
+  Eye,
+  Brain
 } from 'lucide-react';
 import { LineChart, BarChart, PieChart, RiskIndicatorChart } from './Charts';
 import { HeatmapChart, GaugeChart, SankeyChart } from './EnhancedCharts';
 import ScenarioAnalysis from './ScenarioAnalysis';
+import AdvancedScenarioAnalysis from './AdvancedScenarioAnalysis';
 import { useGeopoliticalData } from '../hooks/useGeopoliticalData';
 import { toast } from '../hooks/use-toast';
 
@@ -181,6 +183,7 @@ const Dashboard = () => {
             {[
               { id: 'overview', label: 'Global Overview', icon: Globe },
               { id: 'scenarios', label: 'Scenario Analysis', icon: Target },
+              { id: 'advanced-scenarios', label: 'Advanced Analytics', icon: Brain },
               { id: 'projections', label: 'Future Projections', icon: TrendingUp },
               { id: 'global', label: 'Economic Intelligence', icon: BarChart3 },
               { id: 'india', label: 'India Focus', icon: MapPin },
@@ -444,8 +447,22 @@ const Dashboard = () => {
           </div>
         )}
 
-        {/* Rest of the sections remain the same but with enhanced styling... */}
-        {/* I'll continue with the projections section for brevity */}
+        {/* Advanced Scenario Analysis Section */}
+        {activeSection === 'advanced-scenarios' && (
+          <div className="space-y-6">
+            {loading.currentScenarios ? (
+              <div className="flex items-center justify-center p-12">
+                <Loader2 className="h-12 w-12 animate-spin text-blue-500" />
+                <span className="ml-3 text-xl">Loading advanced analytics...</span>
+              </div>
+            ) : (
+              <AdvancedScenarioAnalysis scenarios={currentScenarios} />
+            )}
+          </div>
+        )}
+
+        {/* Rest of the sections remain the same... */}
+        {/* Projections Section */}
         {activeSection === 'projections' && (
           <div className="space-y-6">
             <div className="bg-white rounded-xl shadow-lg border p-6">
