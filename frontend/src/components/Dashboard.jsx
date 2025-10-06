@@ -240,7 +240,20 @@ const Dashboard = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 space-y-4">
                 <h2 className="text-xl font-bold text-gray-900">Active Geopolitical Scenarios</h2>
-                {currentScenarios.map((scenario) => (
+                {loading.currentScenarios ? (
+                  <div className="flex items-center justify-center p-8">
+                    <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                    <span className="ml-2">Loading scenarios...</span>
+                  </div>
+                ) : currentScenarios.length === 0 ? (
+                  <Card>
+                    <CardContent className="p-8 text-center">
+                      <AlertTriangle className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+                      <p className="text-gray-500">No current scenarios available</p>
+                    </CardContent>
+                  </Card>
+                ) : (
+                  currentScenarios.map((scenario) => (
                   <Card key={scenario.id} className="hover:shadow-lg transition-all hover:scale-[1.02]">
                     <CardHeader>
                       <div className="flex items-start justify-between">
