@@ -354,45 +354,63 @@ const Dashboard = () => {
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Target className="h-6 w-6 text-blue-600" />
                 Scenario Projections to 2030
+                {loading.projections && <Loader2 className="h-5 w-5 animate-spin text-blue-500" />}
               </h2>
-              <Tabs value={selectedTimeframe} onValueChange={setSelectedTimeframe}>
-                <TabsList className="grid w-full grid-cols-3">
-                  <TabsTrigger value="shortTerm">Short-term (2025-2026)</TabsTrigger>
-                  <TabsTrigger value="midTerm">Mid-term (2027-2028)</TabsTrigger>
-                  <TabsTrigger value="longTerm">Long-term (2029-2030)</TabsTrigger>
-                </TabsList>
-                
-                {Object.entries(projections).map(([key, timeframe]) => (
-                  <TabsContent key={key} value={key} className="mt-6">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      {timeframe.scenarios.map((scenario, index) => (
-                        <Card key={index} className="hover:shadow-lg transition-all hover:scale-[1.02]">
-                          <CardHeader>
-                            <CardTitle className="text-base">{scenario.scenario}</CardTitle>
-                            <CardDescription>
-                              Probability: {scenario.probability}%
-                            </CardDescription>
-                          </CardHeader>
-                          <CardContent>
-                            <Progress value={scenario.probability} className="h-3 mb-4" />
-                            <p className="text-sm text-gray-600 mb-3">{scenario.impact}</p>
-                            <div>
-                              <p className="text-xs font-medium text-gray-700 mb-2">Key Factors:</p>
-                              <div className="space-y-1">
-                                {scenario.keyFactors.map((factor, i) => (
-                                  <Badge key={i} variant="outline" className="text-xs mr-1">
-                                    {factor}
-                                  </Badge>
-                                ))}
-                              </div>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      ))}
-                    </div>
-                  </TabsContent>
-                ))}
-              </Tabs>
+              
+              {loading.projections ? (
+                <div className="flex items-center justify-center p-12">
+                  <Loader2 className="h-12 w-12 animate-spin text-blue-500" />
+                  <span className="ml-3 text-lg">Loading projections...</span>
+                </div>
+              ) : Object.keys(projections).length === 0 ? (
+                <Card>
+                  <CardContent className="p-8 text-center">
+                    <AlertTriangle className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+                    <p className="text-gray-500">Projection data unavailable</p>
+                  </CardContent>
+                </Card>
+              ) : (
+                <>
+                  <Tabs value={selectedTimeframe} onValueChange={setSelectedTimeframe}>
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="shortTerm">Short-term (2025-2026)</TabsTrigger>
+                      <TabsTrigger value="midTerm">Mid-term (2027-2028)</TabsTrigger>
+                      <TabsTrigger value="longTerm">Long-term (2029-2030)</TabsTrigger>
+                    </TabsList>
+                    
+                    {Object.entries(projections).map(([key, timeframe]) => (
+                      <TabsContent key={key} value={key} className="mt-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          {timeframe?.scenarios?.map((scenario, index) => (
+                            <Card key={index} className="hover:shadow-lg transition-all hover:scale-[1.02]">
+                              <CardHeader>
+                                <CardTitle className="text-base">{scenario.scenario}</CardTitle>
+                                <CardDescription>
+                                  Probability: {scenario.probability}%
+                                </CardDescription>
+                              </CardHeader>
+                              <CardContent>
+                                <Progress value={scenario.probability} className="h-3 mb-4" />
+                                <p className="text-sm text-gray-600 mb-3">{scenario.impact}</p>
+                                <div>
+                                  <p className="text-xs font-medium text-gray-700 mb-2">Key Factors:</p>
+                                  <div className="space-y-1">
+                                    {scenario.keyFactors?.map((factor, i) => (
+                                      <Badge key={i} variant="outline" className="text-xs mr-1">
+                                        {factor}
+                                      </Badge>
+                                    )) || []}
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          )) || []}
+                        </div>
+                      </TabsContent>
+                    ))}
+                  </Tabs>
+                </>
+              )}
             </div>
 
             {/* Projection Charts */}
