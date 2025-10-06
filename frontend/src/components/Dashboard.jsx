@@ -319,20 +319,28 @@ const Dashboard = () => {
                     <CardTitle className="text-lg">Global Hotspots</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-3">
-                      {geopoliticalHotspots.map((hotspot, index) => (
-                        <div key={index} className="flex items-center justify-between p-2 rounded-lg bg-gray-50">
-                          <div>
-                            <p className="font-medium text-sm">{hotspot.region}</p>
-                            <p className="text-xs text-gray-500">{hotspot.impact}</p>
+                    {loading.riskIndicators ? (
+                      <div className="flex items-center justify-center p-4">
+                        <Loader2 className="h-6 w-6 animate-spin text-blue-500" />
+                      </div>
+                    ) : geopoliticalHotspots.length > 0 ? (
+                      <div className="space-y-3">
+                        {geopoliticalHotspots.map((hotspot, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 rounded-lg bg-gray-50">
+                            <div>
+                              <p className="font-medium text-sm">{hotspot.region}</p>
+                              <p className="text-xs text-gray-500">{hotspot.impact}</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Progress value={hotspot.tension * 10} className="w-16 h-2" />
+                              <span className="text-xs font-medium">{hotspot.tension}</span>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <Progress value={hotspot.tension * 10} className="w-16 h-2" />
-                            <span className="text-xs font-medium">{hotspot.tension}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-gray-500 text-center p-4">Hotspot data unavailable</p>
+                    )}
                   </CardContent>
                 </Card>
               </div>
