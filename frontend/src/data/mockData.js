@@ -129,7 +129,16 @@ export const globalEconomicImpact = {
     2028: { gdp: 3.8, trade: 5.1, inflation: 2.9 },
     2029: { gdp: 4.0, trade: 5.8, inflation: 2.7 },
     2030: { gdp: 4.2, trade: 6.2, inflation: 2.5 }
-  }
+  },
+  chartData: [
+    { year: '2024', gdp: 2.8, trade: -3.2, inflation: 6.1 },
+    { year: '2025', gdp: 3.1, trade: 2.8, inflation: 4.5 },
+    { year: '2026', gdp: 3.5, trade: 4.2, inflation: 3.8 },
+    { year: '2027', gdp: 3.2, trade: 3.9, inflation: 3.2 },
+    { year: '2028', gdp: 3.8, trade: 5.1, inflation: 2.9 },
+    { year: '2029', gdp: 4.0, trade: 5.8, inflation: 2.7 },
+    { year: '2030', gdp: 4.2, trade: 6.2, inflation: 2.5 }
+  ]
 };
 
 export const indiaImpact = {
@@ -151,6 +160,14 @@ export const indiaImpact = {
     { country: "China", tradeValue: 125.9, relationship: "complex" },
     { country: "UAE", tradeValue: 76.2, relationship: "strong" },
     { country: "Saudi Arabia", tradeValue: 52.8, relationship: "growing" }
+  ],
+  tradeGrowthData: [
+    { quarter: 'Q1 2023', exports: 108.2, imports: 158.9 },
+    { quarter: 'Q2 2023', exports: 115.8, imports: 167.4 },
+    { quarter: 'Q3 2023', exports: 109.5, imports: 172.1 },
+    { quarter: 'Q4 2023', exports: 114.4, imports: 175.8 },
+    { quarter: 'Q1 2024', exports: 118.7, imports: 168.3 },
+    { quarter: 'Q2 2024', exports: 122.1, imports: 180.2 }
   ]
 };
 
@@ -166,33 +183,52 @@ export const automotiveImpact = {
       factor: "Supply Chain Disruptions",
       impact: "negative",
       description: "Semiconductor shortage and raw material price volatility",
-      mitigation: "Domestic sourcing initiatives and strategic partnerships"
+      mitigation: "Domestic sourcing initiatives and strategic partnerships",
+      severity: 7.5
     },
     {
       factor: "Technology Transfer",
       impact: "mixed",
       description: "Restrictions on advanced automotive technologies",
-      mitigation: "Indigenous R&D investments and collaboration with friendly nations"
+      mitigation: "Indigenous R&D investments and collaboration with friendly nations",
+      severity: 5.8
     },
     {
       factor: "Electric Vehicle Push",
       impact: "positive",
       description: "Global shift towards sustainable mobility",
-      mitigation: "Government incentives and infrastructure development"
+      mitigation: "Government incentives and infrastructure development",
+      severity: 3.2
     },
     {
       factor: "Trade Agreements",
       impact: "positive",
       description: "FTAs improving market access",
-      mitigation: "Leveraging comparative advantages in manufacturing"
+      mitigation: "Leveraging comparative advantages in manufacturing",
+      severity: 2.8
     }
   ],
   majorPlayers: [
-    { company: "Maruti Suzuki", marketShare: 43.2, impact: "moderate" },
-    { company: "Hyundai", marketShare: 15.8, impact: "high" },
-    { company: "Tata Motors", marketShare: 13.1, impact: "low" },
-    { company: "Mahindra", marketShare: 7.9, impact: "moderate" },
-    { company: "Kia", marketShare: 5.4, impact: "high" }
+    { company: "Maruti Suzuki", marketShare: 43.2, impact: "moderate", revenue: 12.8 },
+    { company: "Hyundai", marketShare: 15.8, impact: "high", revenue: 6.2 },
+    { company: "Tata Motors", marketShare: 13.1, impact: "low", revenue: 5.1 },
+    { company: "Mahindra", marketShare: 7.9, impact: "moderate", revenue: 3.8 },
+    { company: "Kia", marketShare: 5.4, impact: "high", revenue: 2.9 }
+  ],
+  productionData: [
+    { month: 'Jan', production: 2.1, exports: 0.55, domestic: 1.55 },
+    { month: 'Feb', production: 2.3, exports: 0.58, domestic: 1.72 },
+    { month: 'Mar', production: 2.2, exports: 0.52, domestic: 1.68 },
+    { month: 'Apr', production: 2.0, exports: 0.48, domestic: 1.52 },
+    { month: 'May', production: 2.4, exports: 0.62, domestic: 1.78 },
+    { month: 'Jun', production: 2.2, exports: 0.57, domestic: 1.63 }
+  ],
+  evGrowthData: [
+    { year: '2020', percentage: 0.8 },
+    { year: '2021', percentage: 1.2 },
+    { year: '2022', percentage: 2.1 },
+    { year: '2023', percentage: 3.4 },
+    { year: '2024', percentage: 4.2 }
   ]
 };
 
@@ -205,4 +241,13 @@ export const riskIndicators = [
   { name: "Energy Security", score: 5.4, category: "security" },
   { name: "Climate Impact", score: 4.2, category: "environmental" },
   { name: "Social Cohesion", score: 6.9, category: "social" }
+];
+
+export const geopoliticalHotspots = [
+  { region: "South China Sea", tension: 8.5, impact: "Trade Routes" },
+  { region: "Ukraine-Russia Border", tension: 9.2, impact: "Energy Security" },
+  { region: "Taiwan Strait", tension: 7.8, impact: "Semiconductor Supply" },
+  { region: "Gaza Strip", tension: 8.0, impact: "Oil Prices" },
+  { region: "Kashmir Region", tension: 6.5, impact: "Regional Stability" },
+  { region: "Arctic Region", tension: 5.2, impact: "Resource Access" }
 ];

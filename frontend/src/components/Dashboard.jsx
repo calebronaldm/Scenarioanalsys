@@ -15,15 +15,21 @@ import {
   MapPin,
   Calendar,
   Target,
-  Zap
+  Zap,
+  Activity,
+  DollarSign,
+  Car,
+  Factory
 } from 'lucide-react';
+import { LineChart, BarChart, PieChart, RiskIndicatorChart } from './Charts';
 import { 
   currentScenarios, 
   projections, 
   globalEconomicImpact, 
   indiaImpact, 
   automotiveImpact,
-  riskIndicators 
+  riskIndicators,
+  geopoliticalHotspots
 } from '../data/mockData';
 
 const Dashboard = () => {
@@ -43,14 +49,14 @@ const Dashboard = () => {
   const getTrendIcon = (trend) => {
     if (trend === 'up') return <ArrowUpRight className="h-4 w-4 text-green-500" />;
     if (trend === 'down') return <ArrowDownRight className="h-4 w-4 text-red-500" />;
-    return <div className="h-4 w-4" />;
+    return <Activity className="h-4 w-4 text-gray-500" />;
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-gray-100 p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
-        <div className="bg-white rounded-lg shadow-sm border p-6">
+        <div className="bg-white rounded-xl shadow-lg border p-6">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
@@ -60,29 +66,42 @@ const Dashboard = () => {
               <p className="text-gray-600 mt-2">
                 Real-time analysis of global scenarios and their impact on India's economy and automotive sector
               </p>
+              <div className="flex items-center gap-4 mt-3">
+                <Badge variant="outline" className="flex items-center gap-1">
+                  <Activity className="h-3 w-3" />
+                  Live Data
+                </Badge>
+                <Badge variant="secondary">Updated Every 15 minutes</Badge>
+              </div>
             </div>
-            <div className="flex items-center gap-2 text-sm text-gray-500">
-              <Calendar className="h-4 w-4" />
-              Last updated: December 20, 2024
+            <div className="flex flex-col items-end gap-2">
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <Calendar className="h-4 w-4" />
+                Last updated: December 20, 2024, 14:30 UTC
+              </div>
+              <div className="flex gap-2">
+                <Badge className="bg-green-500">System Operational</Badge>
+                <Badge variant="outline">127 Data Sources</Badge>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Navigation */}
-        <div className="bg-white rounded-lg shadow-sm border p-4">
+        <div className="bg-white rounded-xl shadow-lg border p-4">
           <div className="flex gap-2 overflow-x-auto">
             {[
               { id: 'overview', label: 'Current Scenarios', icon: Globe },
               { id: 'projections', label: 'Projections 2030', icon: Target },
               { id: 'global', label: 'Global Impact', icon: BarChart3 },
               { id: 'india', label: 'India Analysis', icon: MapPin },
-              { id: 'automotive', label: 'Automotive Sector', icon: Zap }
+              { id: 'automotive', label: 'Automotive Sector', icon: Car }
             ].map(({ id, label, icon: Icon }) => (
               <Button
                 key={id}
                 variant={activeSection === id ? 'default' : 'outline'}
                 onClick={() => setActiveSection(id)}
-                className="flex items-center gap-2 whitespace-nowrap"
+                className="flex items-center gap-2 whitespace-nowrap transition-all hover:scale-105"
               >
                 <Icon className="h-4 w-4" />
                 {label}
@@ -93,53 +112,140 @@ const Dashboard = () => {
 
         {/* Content Sections */}
         {activeSection === 'overview' && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {currentScenarios.map((scenario) => (
-              <Card key={scenario.id} className="hover:shadow-md transition-shadow">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
+          <div className="space-y-6">
+            {/* Key Metrics Row */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card className="bg-gradient-to-r from-red-50 to-red-100 border-red-200">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
                     <div>
-                      <CardTitle className="text-lg">{scenario.title}</CardTitle>
-                      <CardDescription className="flex items-center gap-2 mt-1">
-                        <MapPin className="h-3 w-3" />
-                        {scenario.region}
-                      </CardDescription>
+                      <p className="text-red-600 text-sm font-medium">Critical Alerts</p>
+                      <p className="text-2xl font-bold text-red-700">3</p>
                     </div>
-                    <Badge className={getSeverityColor(scenario.severity)}>
-                      {scenario.severity.toUpperCase()}
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">{scenario.description}</p>
-                  <div className="space-y-3">
-                    <div>
-                      <div className="flex items-center justify-between text-sm">
-                        <span>Risk Level</span>
-                        <span className="font-medium">{scenario.riskLevel}/10</span>
-                      </div>
-                      <Progress value={scenario.riskLevel * 10} className="h-2 mt-1" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Key Indicators:</p>
-                      <div className="flex flex-wrap gap-1">
-                        {scenario.keyIndicators.map((indicator, index) => (
-                          <Badge key={index} variant="secondary" className="text-xs">
-                            {indicator}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
+                    <AlertTriangle className="h-8 w-8 text-red-500" />
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              <Card className="bg-gradient-to-r from-yellow-50 to-yellow-100 border-yellow-200">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-yellow-600 text-sm font-medium">High Risk Areas</p>
+                      <p className="text-2xl font-bold text-yellow-700">7</p>
+                    </div>
+                    <MapPin className="h-8 w-8 text-yellow-500" />
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-blue-600 text-sm font-medium">Global Risk Index</p>
+                      <p className="text-2xl font-bold text-blue-700">6.8/10</p>
+                    </div>
+                    <BarChart3 className="h-8 w-8 text-blue-500" />
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-r from-green-50 to-green-100 border-green-200">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-green-600 text-sm font-medium">Stable Regions</p>
+                      <p className="text-2xl font-bold text-green-700">12</p>
+                    </div>
+                    <Globe className="h-8 w-8 text-green-500" />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Current Scenarios & Hotspots */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 space-y-4">
+                <h2 className="text-xl font-bold text-gray-900">Active Geopolitical Scenarios</h2>
+                {currentScenarios.map((scenario) => (
+                  <Card key={scenario.id} className="hover:shadow-lg transition-all hover:scale-[1.02]">
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <CardTitle className="text-lg">{scenario.title}</CardTitle>
+                          <CardDescription className="flex items-center gap-2 mt-1">
+                            <MapPin className="h-3 w-3" />
+                            {scenario.region}
+                          </CardDescription>
+                        </div>
+                        <Badge className={getSeverityColor(scenario.severity)}>
+                          {scenario.severity.toUpperCase()}
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 mb-4">{scenario.description}</p>
+                      <div className="space-y-3">
+                        <div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Risk Level</span>
+                            <span className="font-medium">{scenario.riskLevel}/10</span>
+                          </div>
+                          <Progress value={scenario.riskLevel * 10} className="h-2 mt-1" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-700 mb-2">Key Indicators:</p>
+                          <div className="flex flex-wrap gap-1">
+                            {scenario.keyIndicators.map((indicator, index) => (
+                              <Badge key={index} variant="secondary" className="text-xs">
+                                {indicator}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Risk Assessment</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <RiskIndicatorChart indicators={riskIndicators} />
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Global Hotspots</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {geopoliticalHotspots.map((hotspot, index) => (
+                        <div key={index} className="flex items-center justify-between p-2 rounded-lg bg-gray-50">
+                          <div>
+                            <p className="font-medium text-sm">{hotspot.region}</p>
+                            <p className="text-xs text-gray-500">{hotspot.impact}</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Progress value={hotspot.tension * 10} className="w-16 h-2" />
+                            <span className="text-xs font-medium">{hotspot.tension}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
           </div>
         )}
 
         {activeSection === 'projections' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-lg shadow-sm border p-6">
+            <div className="bg-white rounded-xl shadow-lg border p-6">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Target className="h-6 w-6 text-blue-600" />
                 Scenario Projections to 2030
@@ -155,7 +261,7 @@ const Dashboard = () => {
                   <TabsContent key={key} value={key} className="mt-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {timeframe.scenarios.map((scenario, index) => (
-                        <Card key={index} className="hover:shadow-md transition-shadow">
+                        <Card key={index} className="hover:shadow-lg transition-all hover:scale-[1.02]">
                           <CardHeader>
                             <CardTitle className="text-base">{scenario.scenario}</CardTitle>
                             <CardDescription>
@@ -163,7 +269,7 @@ const Dashboard = () => {
                             </CardDescription>
                           </CardHeader>
                           <CardContent>
-                            <Progress value={scenario.probability} className="h-2 mb-4" />
+                            <Progress value={scenario.probability} className="h-3 mb-4" />
                             <p className="text-sm text-gray-600 mb-3">{scenario.impact}</p>
                             <div>
                               <p className="text-xs font-medium text-gray-700 mb-2">Key Factors:</p>
@@ -183,6 +289,29 @@ const Dashboard = () => {
                 ))}
               </Tabs>
             </div>
+
+            {/* Projection Charts */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5" />
+                  Scenario Probability Analysis
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {Object.entries(projections).map(([key, timeframe]) => (
+                    <div key={key}>
+                      <h4 className="font-semibold mb-3 text-center">{timeframe.title}</h4>
+                      <PieChart 
+                        data={timeframe.scenarios.map(s => ({ name: s.scenario, value: s.probability }))}
+                        size={180}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 
@@ -190,9 +319,10 @@ const Dashboard = () => {
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {Object.entries(globalEconomicImpact.currentMetrics).map(([key, metric]) => (
-                <Card key={key}>
+                <Card key={key} className="hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-medium capitalize">
+                    <CardTitle className="text-sm font-medium capitalize flex items-center gap-2">
+                      <DollarSign className="h-4 w-4" />
                       {key.replace(/([A-Z])/g, ' $1').trim()}
                     </CardTitle>
                   </CardHeader>
@@ -206,37 +336,53 @@ const Dashboard = () => {
               ))}
             </div>
             
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5" />
-                  Projected Economic Indicators (2025-2030)
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {Object.entries(globalEconomicImpact.projectedImpact).map(([year, data]) => (
-                    <div key={year} className="space-y-3">
-                      <h4 className="font-semibold text-center">{year}</h4>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span className="text-sm">GDP Growth:</span>
-                          <span className="font-medium">{data.gdp}%</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-sm">Trade Volume:</span>
-                          <span className="font-medium">{data.trade}%</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-sm">Inflation:</span>
-                          <span className="font-medium">{data.inflation}%</span>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5" />
+                    Global Economic Trends (2024-2030)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <LineChart 
+                    data={globalEconomicImpact.chartData}
+                    dataKeys={['gdp', 'trade', 'inflation']}
+                    colors={['#3b82f6', '#10b981', '#f59e0b']}
+                    height={250}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Projected Economic Indicators</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-2 gap-6">
+                    {Object.entries(globalEconomicImpact.projectedImpact).slice(0, 6).map(([year, data]) => (
+                      <div key={year} className="space-y-3">
+                        <h4 className="font-semibold text-center">{year}</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-sm">GDP Growth:</span>
+                            <span className="font-medium">{data.gdp}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm">Trade Volume:</span>
+                            <span className="font-medium">{data.trade}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm">Inflation:</span>
+                            <span className="font-medium">{data.inflation}%</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         )}
 
@@ -244,9 +390,10 @@ const Dashboard = () => {
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {Object.entries(indiaImpact.economicMetrics).map(([key, metric]) => (
-                <Card key={key}>
+                <Card key={key} className="hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-medium capitalize">
+                    <CardTitle className="text-sm font-medium capitalize flex items-center gap-2">
+                      <MapPin className="h-4 w-4" />
                       {key.replace(/([A-Z])/g, ' $1').trim()}
                     </CardTitle>
                   </CardHeader>
@@ -261,6 +408,20 @@ const Dashboard = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Trade Growth Trends</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <LineChart 
+                    data={indiaImpact.tradeGrowthData}
+                    dataKeys={['exports', 'imports']}
+                    colors={['#10b981', '#ef4444']}
+                    height={250}
+                  />
+                </CardContent>
+              </Card>
+
               <Card>
                 <CardHeader>
                   <CardTitle>Sector Impact Analysis</CardTitle>
@@ -311,6 +472,18 @@ const Dashboard = () => {
                   </div>
                 </CardContent>
               </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Trade Partners Distribution</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <PieChart 
+                    data={indiaImpact.strategicPartners.map(p => ({ name: p.country, value: p.tradeValue }))}
+                    size={200}
+                  />
+                </CardContent>
+              </Card>
             </div>
           </div>
         )}
@@ -319,9 +492,10 @@ const Dashboard = () => {
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {Object.entries(automotiveImpact.currentMetrics).map(([key, metric]) => (
-                <Card key={key}>
+                <Card key={key} className="hover:shadow-lg transition-shadow">
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-sm font-medium capitalize">
+                    <CardTitle className="text-sm font-medium capitalize flex items-center gap-2">
+                      <Car className="h-4 w-4" />
                       {key.replace(/([A-Z])/g, ' $1').trim()}
                     </CardTitle>
                   </CardHeader>
@@ -339,6 +513,37 @@ const Dashboard = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
+                    <Factory className="h-5 w-5" />
+                    Production & Sales Trends
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <LineChart 
+                    data={automotiveImpact.productionData}
+                    dataKeys={['production', 'exports', 'domestic']}
+                    colors={['#3b82f6', '#10b981', '#f59e0b']}
+                    height={250}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>EV Adoption Growth</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <BarChart 
+                    data={automotiveImpact.evGrowthData}
+                    dataKey="percentage"
+                    color="#10b981"
+                    height={250}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5" />
                     Key Impact Factors
                   </CardTitle>
@@ -346,15 +551,18 @@ const Dashboard = () => {
                 <CardContent>
                   <div className="space-y-4">
                     {automotiveImpact.keyFactors.map((factor, index) => (
-                      <div key={index} className="border-l-4 border-blue-500 pl-4">
-                        <div className="flex items-center gap-2 mb-2">
+                      <div key={index} className="border-l-4 border-blue-500 pl-4 hover:bg-gray-50 p-2 rounded-r">
+                        <div className="flex items-center justify-between mb-2">
                           <h4 className="font-medium">{factor.factor}</h4>
-                          <Badge 
-                            variant={factor.impact === 'positive' ? 'default' : 
-                                   factor.impact === 'negative' ? 'destructive' : 'secondary'}
-                          >
-                            {factor.impact}
-                          </Badge>
+                          <div className="flex items-center gap-2">
+                            <Badge 
+                              variant={factor.impact === 'positive' ? 'default' : 
+                                     factor.impact === 'negative' ? 'destructive' : 'secondary'}
+                            >
+                              {factor.impact}
+                            </Badge>
+                            <span className="text-sm text-gray-500">Risk: {factor.severity}/10</span>
+                          </div>
                         </div>
                         <p className="text-sm text-gray-600 mb-2">{factor.description}</p>
                         <p className="text-xs text-blue-600">
@@ -368,15 +576,17 @@ const Dashboard = () => {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Major Industry Players</CardTitle>
+                  <CardTitle>Market Share Analysis</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {automotiveImpact.majorPlayers.map((player, index) => (
-                      <div key={index} className="flex items-center justify-between">
+                      <div key={index} className="flex items-center justify-between p-2 rounded-lg bg-gray-50">
                         <div>
                           <p className="font-medium">{player.company}</p>
-                          <p className="text-sm text-gray-500">{player.marketShare}% market share</p>
+                          <p className="text-sm text-gray-500">
+                            {player.marketShare}% share • ${player.revenue}B revenue
+                          </p>
                         </div>
                         <Badge 
                           variant={player.impact === 'high' ? 'destructive' : 
@@ -392,31 +602,6 @@ const Dashboard = () => {
             </div>
           </div>
         )}
-
-        {/* Risk Indicators Footer */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5" />
-              Global Risk Indicators
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-              {riskIndicators.map((indicator, index) => (
-                <div key={index} className="text-center">
-                  <p className="text-sm font-medium mb-1">{indicator.name}</p>
-                  <div className="mx-auto w-16 h-16 rounded-full border-4 border-gray-200 flex items-center justify-center">
-                    <span className="text-lg font-bold">{indicator.score}</span>
-                  </div>
-                  <Badge variant="outline" className="mt-1 text-xs">
-                    {indicator.category}
-                  </Badge>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

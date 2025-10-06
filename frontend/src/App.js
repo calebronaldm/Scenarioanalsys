@@ -1,6 +1,7 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "./components/ui/toaster";
 import Dashboard from "./components/Dashboard";
 
 function App() {
@@ -10,6 +11,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
         </Routes>
+        <Toaster />
       </BrowserRouter>
     </div>
   );
