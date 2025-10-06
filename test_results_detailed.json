@@ -1,0 +1,250 @@
+[
+  {
+    "endpoint": "/api/scenarios/current",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 107.35,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.046307"
+  },
+  {
+    "endpoint": "/api/scenarios/current",
+    "status": "PASS",
+    "message": "Valid response with 3 top-level keys",
+    "response_time_ms": 107.35,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.046335"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 416.46,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.462863"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "PASS",
+    "message": "Valid response with 3 top-level keys",
+    "response_time_ms": 416.46,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.462890"
+  },
+  {
+    "endpoint": "/api/economic/global",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 10.76,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.473701"
+  },
+  {
+    "endpoint": "/api/economic/global",
+    "status": "PASS",
+    "message": "Valid response with 4 top-level keys",
+    "response_time_ms": 10.76,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.473725"
+  },
+  {
+    "endpoint": "/api/economic/india",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 211.22,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.685004"
+  },
+  {
+    "endpoint": "/api/economic/india",
+    "status": "PASS",
+    "message": "Valid response with 5 top-level keys",
+    "response_time_ms": 211.22,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.685032"
+  },
+  {
+    "endpoint": "/api/automotive/india",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 8.05,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.693140"
+  },
+  {
+    "endpoint": "/api/automotive/india",
+    "status": "PASS",
+    "message": "Valid response with 6 top-level keys",
+    "response_time_ms": 8.05,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.693163"
+  },
+  {
+    "endpoint": "/api/risk-indicators",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 11.73,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.704935"
+  },
+  {
+    "endpoint": "/api/risk-indicators",
+    "status": "PASS",
+    "message": "Valid response with 3 top-level keys",
+    "response_time_ms": 11.73,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.704959"
+  },
+  {
+    "endpoint": "/api/health",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 7.35,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.712349"
+  },
+  {
+    "endpoint": "/api/health",
+    "status": "PASS",
+    "message": "Valid response with 2 top-level keys",
+    "response_time_ms": 7.35,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.712367"
+  },
+  {
+    "endpoint": "/api/data-sources",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 47.42,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.759841"
+  },
+  {
+    "endpoint": "/api/data-sources",
+    "status": "PASS",
+    "message": "Valid response with 3 top-level keys",
+    "response_time_ms": 47.42,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:09.759870"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 505.93,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:10.265848"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "PASS",
+    "message": "Valid response with 1 top-level keys",
+    "response_time_ms": 505.93,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:10.265876"
+  },
+  {
+    "endpoint": "/api/projections?timeframe=shortTerm",
+    "status": "PASS",
+    "message": "Filtered response for shortTerm",
+    "response_time_ms": 505.93,
+    "status_code": 0,
+    "timestamp": "2025-10-06T12:22:10.265890"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 320.25,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:10.586169"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "PASS",
+    "message": "Valid response with 1 top-level keys",
+    "response_time_ms": 320.25,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:10.586195"
+  },
+  {
+    "endpoint": "/api/projections?timeframe=midTerm",
+    "status": "PASS",
+    "message": "Filtered response for midTerm",
+    "response_time_ms": 320.25,
+    "status_code": 0,
+    "timestamp": "2025-10-06T12:22:10.586209"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "WARN",
+    "message": "Missing CORS headers",
+    "response_time_ms": 412.75,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:10.998989"
+  },
+  {
+    "endpoint": "/api/projections",
+    "status": "PASS",
+    "message": "Valid response with 1 top-level keys",
+    "response_time_ms": 412.75,
+    "status_code": 200,
+    "timestamp": "2025-10-06T12:22:10.999017"
+  },
+  {
+    "endpoint": "/api/projections?timeframe=longTerm",
+    "status": "PASS",
+    "message": "Filtered response for longTerm",
+    "response_time_ms": 412.75,
+    "status_code": 0,
+    "timestamp": "2025-10-06T12:22:10.999032"
+  },
+  {
+    "endpoint": "/api/invalid",
+    "status": "FAIL",
+    "message": "HTTP 404: {\"detail\":\"Not Found\"}",
+    "response_time_ms": 8.5,
+    "status_code": 404,
+    "timestamp": "2025-10-06T12:22:11.007550"
+  },
+  {
+    "endpoint": "/api/invalid",
+    "status": "PASS",
+    "message": "Correctly returns 404 for invalid endpoint",
+    "response_time_ms": 8.5,
+    "status_code": 404,
+    "timestamp": "2025-10-06T12:22:11.007580"
+  },
+  {
+    "endpoint": "/api/scenarios/invalid",
+    "status": "FAIL",
+    "message": "HTTP 404: {\"detail\":\"Not Found\"}",
+    "response_time_ms": 49.81,
+    "status_code": 404,
+    "timestamp": "2025-10-06T12:22:11.057421"
+  },
+  {
+    "endpoint": "/api/scenarios/invalid",
+    "status": "PASS",
+    "message": "Correctly returns 404 for invalid endpoint",
+    "response_time_ms": 49.81,
+    "status_code": 404,
+    "timestamp": "2025-10-06T12:22:11.057449"
+  },
+  {
+    "endpoint": "/api/nonexistent",
+    "status": "FAIL",
+    "message": "HTTP 404: {\"detail\":\"Not Found\"}",
+    "response_time_ms": 48.51,
+    "status_code": 404,
+    "timestamp": "2025-10-06T12:22:11.105973"
+  },
+  {
+    "endpoint": "/api/nonexistent",
+    "status": "PASS",
+    "message": "Correctly returns 404 for invalid endpoint",
+    "response_time_ms": 48.51,
+    "status_code": 404,
+    "timestamp": "2025-10-06T12:22:11.106006"
+  }
+]
