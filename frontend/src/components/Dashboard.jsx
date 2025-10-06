@@ -181,7 +181,10 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-red-600 text-sm font-medium">Critical Alerts</p>
-                      <p className="text-2xl font-bold text-red-700">3</p>
+                      <p className="text-2xl font-bold text-red-700">
+                        {loading.currentScenarios ? <Loader2 className="h-6 w-6 animate-spin" /> : 
+                         currentScenarios.filter(s => s.severity === 'critical').length}
+                      </p>
                     </div>
                     <AlertTriangle className="h-8 w-8 text-red-500" />
                   </div>
@@ -192,7 +195,10 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-yellow-600 text-sm font-medium">High Risk Areas</p>
-                      <p className="text-2xl font-bold text-yellow-700">7</p>
+                      <p className="text-2xl font-bold text-yellow-700">
+                        {loading.currentScenarios ? <Loader2 className="h-6 w-6 animate-spin" /> : 
+                         currentScenarios.filter(s => s.severity === 'high').length}
+                      </p>
                     </div>
                     <MapPin className="h-8 w-8 text-yellow-500" />
                   </div>
@@ -203,7 +209,12 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-blue-600 text-sm font-medium">Global Risk Index</p>
-                      <p className="text-2xl font-bold text-blue-700">6.8/10</p>
+                      <p className="text-2xl font-bold text-blue-700">
+                        {loading.riskIndicators ? <Loader2 className="h-6 w-6 animate-spin" /> : 
+                         riskIndicators.length > 0 ? 
+                         (riskIndicators.reduce((sum, i) => sum + i.score, 0) / riskIndicators.length).toFixed(1) + '/10' : 
+                         'N/A'}
+                      </p>
                     </div>
                     <BarChart3 className="h-8 w-8 text-blue-500" />
                   </div>
@@ -214,7 +225,10 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-green-600 text-sm font-medium">Stable Regions</p>
-                      <p className="text-2xl font-bold text-green-700">12</p>
+                      <p className="text-2xl font-bold text-green-700">
+                        {loading.riskIndicators ? <Loader2 className="h-6 w-6 animate-spin" /> : 
+                         geopoliticalHotspots.filter(h => h.tension < 6).length}
+                      </p>
                     </div>
                     <Globe className="h-8 w-8 text-green-500" />
                   </div>
