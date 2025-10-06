@@ -292,7 +292,8 @@ const Dashboard = () => {
                       </div>
                     </CardContent>
                   </Card>
-                ))}
+                  ))
+                )}
               </div>
 
               <div className="space-y-6">
