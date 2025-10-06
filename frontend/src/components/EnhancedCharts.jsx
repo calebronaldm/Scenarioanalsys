@@ -327,7 +327,7 @@ export const TreemapChart = ({ data, width = 400, height = 300 }) => {
             textAnchor="middle"
             className="text-xs fill-white"
           >
-            ${rect.value}B
+            {typeof rect.value === 'number' ? `$${rect.value}B` : rect.value}
           </text>
         </g>
       ))}
@@ -425,5 +425,173 @@ export const RadarChart = ({ data, size = 250 }) => {
         );
       })}
     </svg>
+  );
+};
+
+// Simple Line Chart Component
+export const LineChart = ({ data, dataKeys, colors, height = 200 }) => {
+  if (!data || data.length === 0) return null;
+
+  const maxValue = Math.max(...data.flatMap(item => dataKeys.map(key => item[key] || 0)));
+  const minValue = Math.min(...data.flatMap(item => dataKeys.map(key => item[key] || 0)));
+  const range = maxValue - minValue || 1;
+
+  const getY = (value) => height - ((value - minValue) / range) * (height - 40);
+  const getX = (index) => 50 + (index * (400 - 100)) / (data.length - 1);
+
+  return (
+    <div className="relative">
+      <svg width="450" height={height + 40} className="overflow-visible">
+        {/* Grid lines */}
+        {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => (
+          <line
+            key={i}
+            x1="50"
+            y1={20 + ratio * (height - 40)}
+            x2="400"
+            y2={20 + ratio * (height - 40)}
+            stroke="#e5e7eb"
+            strokeWidth="1"
+          />
+        ))}
+
+        {/* Y-axis labels */}
+        {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => (
+          <text
+            key={i}
+            x="45"
+            y={24 + ratio * (height - 40)}
+            textAnchor="end"
+            className="text-xs fill-gray-500"
+          >
+            {(minValue + (1 - ratio) * range).toFixed(1)}
+          </text>
+        ))}
+
+        {/* Lines */}
+        {dataKeys.map((key, keyIndex) => {
+          const points = data.map((item, index) => `${getX(index)},${getY(item[key] || 0)}`).join(' ');
+          return (
+            <polyline
+              key={key}
+              fill="none"
+              stroke={colors[keyIndex]}
+              strokeWidth="2"
+              points={points}
+            />
+          );
+        })}
+
+        {/* Data points */}
+        {dataKeys.map((key, keyIndex) =>
+          data.map((item, index) => (
+            <circle
+              key={`${key}-${index}`}
+              cx={getX(index)}
+              cy={getY(item[key] || 0)}
+              r="3"
+              fill={colors[keyIndex]}
+            />
+          ))
+        )}
+
+        {/* X-axis labels */}
+        {data.map((item, index) => (
+          <text
+            key={index}
+            x={getX(index)}
+            y={height + 35}
+            textAnchor="middle"
+            className="text-xs fill-gray-500"
+          >
+            {item.year || item.quarter || item.month || item.event || item.name || index + 1}
+          </text>
+        ))}
+      </svg>
+
+      {/* Legend */}
+      <div className="flex gap-4 mt-2 justify-center">
+        {dataKeys.map((key, index) => (
+          <div key={key} className="flex items-center gap-2">
+            <div
+              className="w-3 h-3 rounded-full"
+              style={{ backgroundColor: colors[index] }}
+            />
+            <span className="text-sm text-gray-600 capitalize">{key}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// Simple Bar Chart Component
+export const BarChart = ({ data, dataKey, color = "#3b82f6", height = 200 }) => {
+  if (!data || data.length === 0) return null;
+
+  const maxValue = Math.max(...data.map(item => item[dataKey] || 0));
+  const barWidth = 280 / data.length - 10;
+
+  return (
+    <div className="relative">
+      <svg width="400" height={height + 40} className="overflow-visible">
+        {/* Grid lines */}
+        {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => (
+          <line
+            key={i}
+            x1="50"
+            y1={20 + ratio * (height - 40)}
+            x2="350"
+            y2={20 + ratio * (height - 40)}
+            stroke="#e5e7eb"
+            strokeWidth="1"
+          />
+        ))}
+
+        {/* Y-axis labels */}
+        {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => (
+          <text
+            key={i}
+            x="45"
+            y={24 + ratio * (height - 40)}
+            textAnchor="end"
+            className="text-xs fill-gray-500"
+          >
+            {(maxValue * (1 - ratio)).toFixed(1)}
+          </text>
+        ))}
+
+        {/* Bars */}
+        {data.map((item, index) => {
+          const barHeight = ((item[dataKey] || 0) / maxValue) * (height - 40);
+          const x = 60 + index * (280 / data.length);
+          
+          return (
+            <rect
+              key={index}
+              x={x}
+              y={20 + (height - 40) - barHeight}
+              width={barWidth}
+              height={barHeight}
+              fill={color}
+              rx="2"
+            />
+          );
+        })}
+
+        {/* X-axis labels */}
+        {data.map((item, index) => (
+          <text
+            key={index}
+            x={60 + index * (280 / data.length) + barWidth / 2}
+            y={height + 35}
+            textAnchor="middle"
+            className="text-xs fill-gray-500"
+          >
+            {item.name || item.sector || item.company}
+          </text>
+        ))}
+      </svg>
+    </div>
   );
 };
