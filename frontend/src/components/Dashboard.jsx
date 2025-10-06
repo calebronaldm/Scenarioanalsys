@@ -30,6 +30,53 @@ import { toast } from '../hooks/use-toast';
 const Dashboard = () => {
   const [selectedTimeframe, setSelectedTimeframe] = useState('shortTerm');
   const [activeSection, setActiveSection] = useState('overview');
+  
+  // Use the custom hook for data management
+  const {
+    data,
+    loading,
+    isLoading,
+    errors,
+    errorCount,
+    lastUpdated,
+    fetchAllData,
+    refreshData
+  } = useGeopoliticalData();
+  
+  // Fetch all data on component mount
+  useEffect(() => {
+    fetchAllData();
+  }, [fetchAllData]);
+  
+  // Show toast notifications for errors
+  useEffect(() => {
+    if (errorCount > 0) {
+      toast({
+        title: "Data Loading Issues",
+        description: `${errorCount} data sources are currently unavailable. Showing cached data.`,
+        variant: "destructive"
+      });
+    }
+  }, [errorCount]);
+
+  // Destructure data with fallbacks
+  const {
+    currentScenarios: scenariosData,
+    projections: projectionsData, 
+    globalEconomic: globalData,
+    indiaData: indiaEconomicData,
+    automotiveData: automotiveEconomicData,
+    riskIndicators: riskData
+  } = data;
+
+  // Extract data from API responses
+  const currentScenarios = scenariosData?.scenarios || [];
+  const projections = projectionsData || {};
+  const globalEconomicImpact = globalData || { currentMetrics: {}, chartData: [], projectedImpact: {} };
+  const indiaImpact = indiaEconomicData || { economicMetrics: {}, sectorImpact: [], strategicPartners: [], tradeGrowthData: [] };
+  const automotiveImpact = automotiveEconomicData || { currentMetrics: {}, keyFactors: [], majorPlayers: [], productionData: [], evGrowthData: [] };
+  const riskIndicators = riskData?.indicators || [];
+  const geopoliticalHotspots = riskData?.hotspots || [];
 
   const getSeverityColor = (severity) => {
     switch (severity) {
