@@ -104,6 +104,7 @@ const Dashboard = () => {
               <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
                 <Globe className="h-8 w-8 text-blue-600" />
                 Geopolitical Intelligence Dashboard
+                {isLoading && <Loader2 className="h-5 w-5 animate-spin text-blue-500" />}
               </h1>
               <p className="text-gray-600 mt-2">
                 Real-time analysis of global scenarios and their impact on India's economy and automotive sector
@@ -113,16 +114,34 @@ const Dashboard = () => {
                   <Activity className="h-3 w-3" />
                   Live Data
                 </Badge>
-                <Badge variant="secondary">Updated Every 15 minutes</Badge>
+                <Badge variant="secondary">Updated Every 30 minutes</Badge>
+                {errorCount > 0 && (
+                  <Badge variant="destructive" className="flex items-center gap-1">
+                    <AlertTriangle className="h-3 w-3" />
+                    {errorCount} Source{errorCount > 1 ? 's' : ''} Offline
+                  </Badge>
+                )}
               </div>
             </div>
             <div className="flex flex-col items-end gap-2">
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <Calendar className="h-4 w-4" />
-                Last updated: December 20, 2024, 14:30 UTC
+                Last updated: {lastUpdated ? new Date(lastUpdated).toLocaleString() : 'Loading...'}
               </div>
               <div className="flex gap-2">
-                <Badge className="bg-green-500">System Operational</Badge>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={refreshData}
+                  disabled={isLoading}
+                  className="flex items-center gap-1"
+                >
+                  <RefreshCw className={`h-3 w-3 ${isLoading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </Button>
+                <Badge className={errorCount === 0 ? "bg-green-500" : "bg-yellow-500"}>
+                  {errorCount === 0 ? 'System Operational' : 'Partial Service'}
+                </Badge>
                 <Badge variant="outline">127 Data Sources</Badge>
               </div>
             </div>
