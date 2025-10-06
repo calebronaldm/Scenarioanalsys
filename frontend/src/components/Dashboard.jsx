@@ -302,7 +302,15 @@ const Dashboard = () => {
                     <CardTitle className="text-lg">Risk Assessment</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <RiskIndicatorChart indicators={riskIndicators} />
+                    {loading.riskIndicators ? (
+                      <div className="flex items-center justify-center p-8">
+                        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                      </div>
+                    ) : riskIndicators.length > 0 ? (
+                      <RiskIndicatorChart indicators={riskIndicators} />
+                    ) : (
+                      <p className="text-gray-500 text-center p-4">Risk data unavailable</p>
+                    )}
                   </CardContent>
                 </Card>
 
