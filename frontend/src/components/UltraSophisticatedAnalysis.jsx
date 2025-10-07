@@ -815,8 +815,615 @@ const UltraSophisticatedAnalysis = ({ scenarios }) => {
             </div>
           )}
 
-          {/* Continue with other ultra-sophisticated analysis sections... */}
-          {/* For brevity, I'll add more sections but in a condensed format */}
+          {/* Econometric Models Analysis */}
+          {activeAnalysis === 'econometrics' && (
+            <div className="space-y-6">
+              <div 
+                className="h-40 bg-cover bg-center rounded-xl flex items-center justify-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1727522974621-c64b5ea90c0b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxtYXRoZW1hdGljYWwlMjBtb2RlbGluZ3xlbnwwfHx8fDE3NTk4MTM0MTV8MA&ixlib=rb-4.1.0&q=85')`
+                }}
+              >
+                <div className="text-center text-white">
+                  <h2 className="text-4xl font-bold mb-2">Advanced Econometric Modeling</h2>
+                  <p className="text-xl">VAR Models • GARCH Analysis • Cointegration</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Calculator className="h-6 w-6" />
+                      Vector Autoregression (VAR) Model
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="bg-blue-50 p-4 rounded-lg border">
+                          <div className="text-sm text-blue-600 font-medium">R-Squared</div>
+                          <div className="text-2xl font-bold text-blue-800">
+                            {selectedScenario.ultraAnalysis.econometricModels.var_model.r_squared.toFixed(3)}
+                          </div>
+                        </div>
+                        <div className="bg-green-50 p-4 rounded-lg border">
+                          <div className="text-sm text-green-600 font-medium">AIC</div>
+                          <div className="text-2xl font-bold text-green-800">
+                            {selectedScenario.ultraAnalysis.econometricModels.var_model.aic.toFixed(1)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <h4 className="font-semibold mb-3">Coefficient Matrix</h4>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-xs">
+                            <thead>
+                              <tr>
+                                <th className="text-left p-1">Variable</th>
+                                {selectedScenario.ultraAnalysis.econometricModels.var_model.variables.map((v, i) => (
+                                  <th key={i} className="text-center p-1">{v}</th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {selectedScenario.ultraAnalysis.econometricModels.var_model.coefficients.map((row, i) => (
+                                <tr key={i}>
+                                  <td className="font-medium p-1">{selectedScenario.ultraAnalysis.econometricModels.var_model.variables[i]}</td>
+                                  {row.map((coef, j) => (
+                                    <td key={j} className="text-center p-1">
+                                      {coef.toFixed(2)}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>GARCH Volatility Model</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="bg-orange-50 p-4 rounded-lg border">
+                        <div className="text-sm text-orange-600 mb-2">Volatility Persistence</div>
+                        <div className="text-3xl font-bold text-orange-800">
+                          {(selectedScenario.ultraAnalysis.econometricModels.garch_model.volatility_persistence * 100).toFixed(1)}%
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-semibold mb-3">Conditional Volatility</h4>
+                        <LineChart 
+                          data={selectedScenario.ultraAnalysis.econometricModels.garch_model.conditional_volatility.map((vol, i) => ({
+                            period: i + 1,
+                            volatility: vol
+                          }))}
+                          dataKeys={['volatility']}
+                          colors={['#f97316']}
+                          height={200}
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="bg-red-50 p-3 rounded border">
+                          <div className="text-xs text-red-600">AIC</div>
+                          <div className="font-bold text-red-800">{selectedScenario.ultraAnalysis.econometricModels.garch_model.aic.toFixed(1)}</div>
+                        </div>
+                        <div className="bg-purple-50 p-3 rounded border">
+                          <div className="text-xs text-purple-600">Log-Likelihood</div>
+                          <div className="font-bold text-purple-800">{selectedScenario.ultraAnalysis.econometricModels.garch_model.likelihood.toFixed(1)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
+
+          {/* Bayesian Network Analysis */}
+          {activeAnalysis === 'bayesian-net' && (
+            <div className="space-y-6">
+              <div 
+                className="h-40 bg-cover bg-center rounded-xl flex items-center justify-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504639725590-34d0984388bd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxtYWNoaW5lJTIwbGVhcm5pbmd8ZW58MHx8fHwxNzU5ODEzNDIyfDA&ixlib=rb-4.1.0&q=85')`
+                }}
+              >
+                <div className="text-center text-white">
+                  <h2 className="text-4xl font-bold mb-2">Bayesian Network Analysis</h2>
+                  <p className="text-xl">Probabilistic Reasoning • Causal Inference • Network Structure</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Network className="h-6 w-6" />
+                      Network Structure & Probabilities
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {selectedScenario.ultraAnalysis.bayesianNetwork.nodes.map((node, index) => (
+                        <div key={index} className="p-4 bg-gray-50 rounded-lg border">
+                          <div className="flex items-center justify-between mb-2">
+                            <h4 className="font-semibold capitalize">{node.id.replace(/_/g, ' ')}</h4>
+                            <Badge variant="outline">
+                              {(node.probability * 100).toFixed(1)}%
+                            </Badge>
+                          </div>
+                          <Progress value={node.probability * 100} className="h-2" />
+                          {node.parents.length > 0 && (
+                            <div className="mt-2 text-xs text-gray-600">
+                              Parents: {node.parents.join(', ')}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Mutual Information Analysis</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="bg-blue-50 p-4 rounded-lg border">
+                        <div className="text-sm text-blue-600 mb-2">Inference Accuracy</div>
+                        <div className="text-3xl font-bold text-blue-800">
+                          {(selectedScenario.ultraAnalysis.bayesianNetwork.inference_accuracy * 100).toFixed(1)}%
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-semibold mb-3">Mutual Information Matrix</h4>
+                        <div className="space-y-2">
+                          {selectedScenario.ultraAnalysis.bayesianNetwork.mutual_information.map(([var1, var2, mi], index) => (
+                            <div key={index} className="flex items-center justify-between p-3 bg-white rounded border">
+                              <span className="text-sm font-medium">
+                                {var1.replace(/_/g, ' ')} ↔ {var2.replace(/_/g, ' ')}
+                              </span>
+                              <div className="flex items-center gap-2">
+                                <Progress value={mi * 100} className="w-20 h-2" />
+                                <span className="text-sm font-bold">{mi.toFixed(3)}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
+
+          {/* MCMC Analysis */}
+          {activeAnalysis === 'mcmc' && (
+            <div className="space-y-6">
+              <div 
+                className="h-40 bg-cover bg-center rounded-xl flex items-center justify-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1642952469120-eed4b65104be?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxhbGdvcml0aG1zfGVufDB8fHx8MTc1OTgxMzQzMXww&ixlib=rb-4.1.0&q=85')`
+                }}
+              >
+                <div className="text-center text-white">
+                  <h2 className="text-4xl font-bold mb-2">Markov Chain Monte Carlo Analysis</h2>
+                  <p className="text-xl">Bayesian Inference • Posterior Sampling • Convergence Diagnostics</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>MCMC Diagnostics</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="bg-green-50 p-3 rounded border">
+                          <div className="text-xs text-green-600">Chains</div>
+                          <div className="text-xl font-bold text-green-800">
+                            {selectedScenario.ultraAnalysis.mcmcAnalysis.chains}
+                          </div>
+                        </div>
+                        <div className="bg-blue-50 p-3 rounded border">
+                          <div className="text-xs text-blue-600">Iterations</div>
+                          <div className="text-lg font-bold text-blue-800">
+                            {selectedScenario.ultraAnalysis.mcmcAnalysis.iterations.toLocaleString()}
+                          </div>
+                        </div>
+                        <div className="bg-purple-50 p-3 rounded border">
+                          <div className="text-xs text-purple-600">Acceptance Rate</div>
+                          <div className="text-xl font-bold text-purple-800">
+                            {(selectedScenario.ultraAnalysis.mcmcAnalysis.acceptance_rate * 100).toFixed(1)}%
+                          </div>
+                        </div>
+                        <div className="bg-orange-50 p-3 rounded border">
+                          <div className="text-xs text-orange-600">R-hat</div>
+                          <div className="text-xl font-bold text-orange-800">
+                            {selectedScenario.ultraAnalysis.mcmcAnalysis.r_hat.toFixed(3)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                        <div className="text-sm text-yellow-600 mb-1">Effective Sample Size</div>
+                        <div className="text-2xl font-bold text-yellow-800">
+                          {selectedScenario.ultraAnalysis.mcmcAnalysis.effective_sample_size.toLocaleString()}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Posterior Distributions</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <BarChart 
+                      data={selectedScenario.ultraAnalysis.mcmcAnalysis.posterior_samples.slice(0, 20).map((sample, i) => ({
+                        name: i + 1,
+                        value: sample.risk_level
+                      }))}
+                      dataKey="value"
+                      color="#8b5cf6"
+                      height={250}
+                    />
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Credible Intervals</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {Object.entries(selectedScenario.ultraAnalysis.mcmcAnalysis.credible_intervals).map(([param, interval]) => (
+                        <div key={param} className="p-3 bg-gray-50 rounded">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="font-medium capitalize">{param.replace(/_/g, ' ')}</span>
+                            <Badge variant="outline">
+                              95% CI
+                            </Badge>
+                          </div>
+                          <div className="text-sm text-gray-600 mb-1">
+                            [{interval[0].toFixed(2)}, {interval[1].toFixed(2)}]
+                          </div>
+                          <Progress value={75} className="h-2" />
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
+
+          {/* Time Series Forecasting */}
+          {activeAnalysis === 'time-series' && (
+            <div className="space-y-6">
+              <div 
+                className="h-40 bg-cover bg-center rounded-xl flex items-center justify-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1660165458059-57cfb6cc87e5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwzfHxhbGdvcml0aG1zfGVufDB8fHx8MTc1OTgxMzQzMXww&ixlib=rb-4.1.0&q=85')`
+                }}
+              >
+                <div className="text-center text-white">
+                  <h2 className="text-4xl font-bold mb-2">Advanced Time Series Forecasting</h2>
+                  <p className="text-xl">ARIMA Models • Prophet Algorithm • Uncertainty Quantification</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>24-Month Forecast</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <LineChart 
+                      data={selectedScenario.ultraAnalysis.timeSeriesForecasting.forecasts}
+                      dataKeys={['point_forecast', 'lower_bound', 'upper_bound']}
+                      colors={['#3b82f6', '#ef4444', '#10b981']}
+                      height={300}
+                    />
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Model Performance</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="bg-blue-50 p-4 rounded-lg border">
+                        <h4 className="font-semibold text-blue-800 mb-3">ARIMA Model</h4>
+                        <div className="grid grid-cols-2 gap-3 text-sm">
+                          <div>
+                            <div className="text-blue-600">Order</div>
+                            <div className="font-bold">[{selectedScenario.ultraAnalysis.timeSeriesForecasting.arima_model.order.join(', ')}]</div>
+                          </div>
+                          <div>
+                            <div className="text-blue-600">AIC</div>
+                            <div className="font-bold">{selectedScenario.ultraAnalysis.timeSeriesForecasting.arima_model.aic.toFixed(1)}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-green-50 p-4 rounded-lg border">
+                        <h4 className="font-semibold text-green-800 mb-3">Prophet Model</h4>
+                        <div className="grid grid-cols-2 gap-3 text-sm">
+                          <div>
+                            <div className="text-green-600">MAE</div>
+                            <div className="font-bold">{selectedScenario.ultraAnalysis.timeSeriesForecasting.prophet_model.mae.toFixed(3)}</div>
+                          </div>
+                          <div>
+                            <div className="text-green-600">MAPE</div>
+                            <div className="font-bold">{(selectedScenario.ultraAnalysis.timeSeriesForecasting.prophet_model.mape * 100).toFixed(1)}%</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-purple-50 p-4 rounded-lg border">
+                        <h4 className="font-semibold text-purple-800 mb-2">Changepoints</h4>
+                        <div className="space-y-1">
+                          {selectedScenario.ultraAnalysis.timeSeriesForecasting.prophet_model.changepoints.map((cp, i) => (
+                            <Badge key={i} variant="outline" className="text-xs mr-1">
+                              {cp}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
+
+          {/* Chaos Theory Analysis */}
+          {activeAnalysis === 'chaos-theory' && (
+            <div className="space-y-6">
+              <div 
+                className="h-40 bg-cover bg-center rounded-xl flex items-center justify-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1755134148354-bddce4c93ad8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxjb21wbGV4JTIwc3lzdGVtc3xlbnwwfHx8fDE3NTk4MTM0MjZ8MA&ixlib=rb-4.1.0&q=85')`
+                }}
+              >
+                <div className="text-center text-white">
+                  <h2 className="text-4xl font-bold mb-2">Chaos Theory & Nonlinear Dynamics</h2>
+                  <p className="text-xl">Lyapunov Exponents • Strange Attractors • Fractal Dimensions</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Activity className="h-6 w-6" />
+                      Lyapunov Spectrum
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="bg-red-50 p-4 rounded-lg border">
+                        <div className="text-sm text-red-600 mb-1">Largest Lyapunov</div>
+                        <div className="text-3xl font-bold text-red-800">
+                          {selectedScenario.ultraAnalysis.chaosTheory.largest_lyapunov.toFixed(3)}
+                        </div>
+                        <div className="text-xs text-red-600 mt-1">
+                          {selectedScenario.ultraAnalysis.chaosTheory.largest_lyapunov > 0 ? 'Chaotic' : 'Stable'}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        {selectedScenario.ultraAnalysis.chaosTheory.lyapunov_exponents.map((exp, i) => (
+                          <div key={i} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span className="text-sm">λ{i + 1}</span>
+                            <span className="font-bold">{exp.toFixed(3)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Fractal Analysis</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="bg-blue-50 p-3 rounded border">
+                          <div className="text-xs text-blue-600">Correlation Dim</div>
+                          <div className="text-xl font-bold text-blue-800">
+                            {selectedScenario.ultraAnalysis.chaosTheory.correlation_dimension.toFixed(2)}
+                          </div>
+                        </div>
+                        <div className="bg-green-50 p-3 rounded border">
+                          <div className="text-xs text-green-600">K-Y Dimension</div>
+                          <div className="text-xl font-bold text-green-800">
+                            {selectedScenario.ultraAnalysis.chaosTheory.kaplan_yorke_dimension.toFixed(2)}
+                          </div>
+                        </div>
+                        <div className="bg-purple-50 p-3 rounded border">
+                          <div className="text-xs text-purple-600">Hurst Exponent</div>
+                          <div className="text-xl font-bold text-purple-800">
+                            {selectedScenario.ultraAnalysis.chaosTheory.hurst_exponent.toFixed(3)}
+                          </div>
+                        </div>
+                        <div className="bg-orange-50 p-3 rounded border">
+                          <div className="text-xs text-orange-600">K-Entropy</div>
+                          <div className="text-xl font-bold text-orange-800">
+                            {selectedScenario.ultraAnalysis.chaosTheory.kolmogorov_entropy.toFixed(3)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                        <div className="text-sm text-yellow-600 mb-2">Attractor Type</div>
+                        <div className="font-bold text-yellow-800">
+                          {selectedScenario.ultraAnalysis.chaosTheory.strange_attractor ? 'Strange Attractor' : 'Regular Attractor'}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Bifurcation Analysis</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="bg-red-50 p-4 rounded-lg border">
+                        <div className="text-sm text-red-600 mb-1">Bifurcation Parameter</div>
+                        <div className="text-2xl font-bold text-red-800">
+                          {selectedScenario.ultraAnalysis.chaosTheory.bifurcation_parameter.toFixed(2)}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-semibold mb-2">Period Doubling Route</h4>
+                        <div className="flex flex-wrap gap-1">
+                          {selectedScenario.ultraAnalysis.chaosTheory.period_doubling_route.map((period, i) => (
+                            <Badge key={i} variant="outline" className={period === 'chaos' ? 'bg-red-100' : ''}>
+                              {period}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="bg-purple-50 p-3 rounded-lg border">
+                        <div className="text-sm text-purple-600 mb-1">Basin of Attraction</div>
+                        <div className="font-bold text-purple-800 capitalize">
+                          {selectedScenario.ultraAnalysis.chaosTheory.basin_of_attraction}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
+
+          {/* Complexity Science */}
+          {activeAnalysis === 'complexity' && (
+            <div className="space-y-6">
+              <div 
+                className="h-40 bg-cover bg-center rounded-xl flex items-center justify-center"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1691513587745-442c94519cb4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxjb21wbGV4JTIwc3lzdGVtc3xlbnwwfHx8fDE3NTk4MTM0MjZ8MA&ixlib=rb-4.1.0&q=85')`
+                }}
+              >
+                <div className="text-center text-white">
+                  <h2 className="text-4xl font-bold mb-2">Complexity Science Metrics</h2>
+                  <p className="text-xl">Information Theory • Emergence • Self-Organization</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Microscope className="h-6 w-6" />
+                      Information Measures
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-blue-50 p-4 rounded-lg border">
+                        <div className="text-sm text-blue-600 mb-1">Shannon Entropy</div>
+                        <div className="text-2xl font-bold text-blue-800">
+                          {selectedScenario.ultraAnalysis.complexityMetrics.shannon_entropy.toFixed(2)}
+                        </div>
+                      </div>
+                      <div className="bg-green-50 p-4 rounded-lg border">
+                        <div className="text-sm text-green-600 mb-1">Effective Complexity</div>
+                        <div className="text-2xl font-bold text-green-800">
+                          {selectedScenario.ultraAnalysis.complexityMetrics.effective_complexity.toFixed(2)}
+                        </div>
+                      </div>
+                      <div className="bg-purple-50 p-4 rounded-lg border">
+                        <div className="text-sm text-purple-600 mb-1">Logical Depth</div>
+                        <div className="text-2xl font-bold text-purple-800">
+                          {selectedScenario.ultraAnalysis.complexityMetrics.logical_depth}
+                        </div>
+                      </div>
+                      <div className="bg-orange-50 p-4 rounded-lg border">
+                        <div className="text-sm text-orange-600 mb-1">LZ Complexity</div>
+                        <div className="text-2xl font-bold text-orange-800">
+                          {selectedScenario.ultraAnalysis.complexityMetrics.lempel_ziv_complexity.toFixed(3)}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Multifractal Spectrum</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="bg-red-50 p-4 rounded-lg border">
+                        <div className="text-sm text-red-600 mb-1">Fractal Dimension</div>
+                        <div className="text-3xl font-bold text-red-800">
+                          {selectedScenario.ultraAnalysis.complexityMetrics.fractal_dimension.toFixed(2)}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="bg-yellow-50 p-3 rounded border">
+                          <div className="text-xs text-yellow-600">α min</div>
+                          <div className="font-bold text-yellow-800">
+                            {selectedScenario.ultraAnalysis.complexityMetrics.multifractal_spectrum.alpha_min.toFixed(2)}
+                          </div>
+                        </div>
+                        <div className="bg-yellow-50 p-3 rounded border">
+                          <div className="text-xs text-yellow-600">α max</div>
+                          <div className="font-bold text-yellow-800">
+                            {selectedScenario.ultraAnalysis.complexityMetrics.multifractal_spectrum.alpha_max.toFixed(2)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-indigo-50 p-4 rounded-lg border">
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <div className="text-sm text-indigo-600">Emergence Index</div>
+                            <div className="text-xl font-bold text-indigo-800">
+                              {selectedScenario.ultraAnalysis.complexityMetrics.emergence_index.toFixed(3)}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-sm text-indigo-600">Self-Organization</div>
+                            <div className="text-xl font-bold text-indigo-800">
+                              {selectedScenario.ultraAnalysis.complexityMetrics.self_organization_parameter.toFixed(3)}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          )}
 
         </div>
       )}
