@@ -138,4 +138,57 @@ export const geopoliticalAPI = {
   }
 };
 
+// Market Intelligence API methods
+export const marketIntelAPI = {
+  getOverview: async () => {
+    try {
+      const response = await api.get('/market-intel/overview');
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching market overview:', error);
+      throw error;
+    }
+  },
+
+  getCompetitors: async () => {
+    try {
+      const response = await api.get('/market-intel/competitors');
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching competitors:', error);
+      throw error;
+    }
+  },
+
+  getTrends: async () => {
+    try {
+      const response = await api.get('/market-intel/trends');
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching market trends:', error);
+      throw error;
+    }
+  },
+
+  getSentiment: async () => {
+    try {
+      const response = await api.get('/market-intel/sentiment');
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching sentiment:', error);
+      throw error;
+    }
+  },
+
+  getSupplyChain: async () => {
+    try {
+      const response = await api.get('/market-intel/supply-chain');
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching supply chain data:', error);
+      throw error;
+    }
+  },
+};
+
 export default api;

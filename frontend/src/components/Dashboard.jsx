@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { Button } from './ui/button';
 import { Progress } from './ui/progress';
-import { 
-  Globe, 
-  TrendingUp, 
-  TrendingDown, 
-  AlertTriangle, 
-  BarChart3, 
-  ArrowUpRight, 
+import {
+  Globe,
+  TrendingUp,
+  TrendingDown,
+  AlertTriangle,
+  BarChart3,
+  ArrowUpRight,
   ArrowDownRight,
   MapPin,
   Calendar,
@@ -37,6 +38,7 @@ import { useGeopoliticalData } from '../hooks/useGeopoliticalData';
 import { toast } from '../hooks/use-toast';
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const [selectedTimeframe, setSelectedTimeframe] = useState('shortTerm');
   const [activeSection, setActiveSection] = useState('overview');
   
@@ -207,6 +209,15 @@ const Dashboard = () => {
                 {label}
               </Button>
             ))}
+            <div className="border-l border-gray-300 mx-1" />
+            <Button
+              variant="outline"
+              onClick={() => navigate('/market-intelligence')}
+              className="flex items-center gap-2 whitespace-nowrap transition-all hover:scale-105 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-300 text-blue-700 hover:from-blue-100 hover:to-indigo-100"
+            >
+              <BarChart3 className="h-4 w-4" />
+              Market Intelligence
+            </Button>
           </div>
         </div>
 

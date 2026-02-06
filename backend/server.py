@@ -12,6 +12,7 @@ from datetime import datetime
 
 # Import new routes
 from routes.geopolitical import router as geopolitical_router
+from routes.market_intelligence import router as market_intel_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -22,7 +23,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Create the main app without a prefix
-app = FastAPI(title="Geopolitical Intelligence API", version="1.0.0")
+app = FastAPI(title="Geopolitical & Market Intelligence API", version="2.0.0")
 
 # Create a router with the /api prefix for legacy endpoints
 api_router = APIRouter(prefix="/api")
@@ -40,16 +41,21 @@ class StatusCheckCreate(BaseModel):
 @api_router.get("/")
 async def root():
     return {
-        "message": "Geopolitical Intelligence API", 
-        "version": "1.0.0",
+        "message": "Geopolitical & Market Intelligence API",
+        "version": "2.0.0",
         "status": "operational",
         "endpoints": [
             "/api/scenarios/current",
-            "/api/projections", 
+            "/api/projections",
             "/api/economic/global",
             "/api/economic/india",
             "/api/automotive/india",
-            "/api/risk-indicators"
+            "/api/risk-indicators",
+            "/api/market-intel/overview",
+            "/api/market-intel/competitors",
+            "/api/market-intel/trends",
+            "/api/market-intel/sentiment",
+            "/api/market-intel/supply-chain"
         ]
     }
 
@@ -68,6 +74,7 @@ async def get_status_checks():
 # Include routers
 app.include_router(api_router)
 app.include_router(geopolitical_router)
+app.include_router(market_intel_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -86,7 +93,7 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("startup")
 async def startup_event():
-    logger.info("Geopolitical Intelligence API starting up...")
+    logger.info("Geopolitical & Market Intelligence API starting up...")
     logger.info("Available endpoints:")
     for route in app.routes:
         if hasattr(route, 'methods') and hasattr(route, 'path'):
